@@ -1,0 +1,2299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Interview Pro - Master Interviews with AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Source Sans Pro', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        body.light-mode {
+            background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 50%, #e0e7ff 100%);
+            color: #0f172a;
+        }
+
+        body.dark-mode {
+            background: #0f172a;
+            color: #ffffff;
+        }
+
+        /* ===== NAVBAR ===== */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(100, 116, 139, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        body.light-mode nav {
+            background: rgba(255, 255, 255, 0.8);
+            border-bottom-color: rgba(203, 213, 225, 1);
+        }
+
+        body.dark-mode nav {
+            background: rgba(15, 23, 42, 0.8);
+            border-bottom-color: rgba(30, 41, 59, 1);
+        }
+
+        .navbar {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+
+        .logo-text {
+            font-size: 20px;
+            font-weight: bold;
+            background: linear-gradient(90deg, #2563eb 0%, #4f46e5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: none;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        @media (min-width: 1024px) {
+            .nav-links {
+                display: flex;
+            }
+        }
+
+        .nav-links a {
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        body.light-mode .nav-links a {
+            color: #475569;
+        }
+
+        body.dark-mode .nav-links a {
+            color: #cbd5e1;
+        }
+
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .theme-toggle {
+            padding: 0.5rem;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 20px;
+        }
+
+        body.light-mode .theme-toggle {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        body.dark-mode .theme-toggle {
+            background: #1e293b;
+            color: #fbbf24;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .btn-login {
+            padding: 0.5rem 1rem;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        body.light-mode .btn-login {
+            color: #475569;
+        }
+
+        body.dark-mode .btn-login {
+            color: #cbd5e1;
+        }
+
+        .btn-signup {
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            border: none;
+            font-size: 0.875rem;
+            font-weight: 600;
+            background: linear-gradient(90deg, #2563eb 0%, #4f46e5 100%);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-signup:hover {
+            box-shadow: 0 0 20px rgba(37, 99, 235, 0.4);
+            transform: scale(1.05);
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 24px;
+        }
+
+        @media (max-width: 1024px) {
+            .hamburger {
+                display: block;
+            }
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .tabs {
+            padding: 2rem 1rem;
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .tab-btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(90deg, #2563eb 0%, #4f46e5 100%);
+            color: white;
+            box-shadow: 0 8px 16px rgba(37, 99, 235, 0.3);
+        }
+
+        .tab-btn.inactive {
+            background: transparent;
+            border: none;
+        }
+
+        body.light-mode .tab-btn.inactive {
+            background: white;
+            color: #475569;
+        }
+
+        body.dark-mode .tab-btn.inactive {
+            background: #1e293b;
+            color: #cbd5e1;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 0 1rem 4rem 1rem;
+            animation: slideIn 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== CARDS ===== */
+        .glass-card {
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            padding: 1.5rem;
+        }
+
+        body.light-mode .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        body.dark-mode .glass-card {
+            background: rgba(30, 41, 59, 0.5);
+            border-color: rgba(71, 85, 105, 0.5);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ===== GRID LAYOUTS ===== */
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .grid-3, .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===== STAT CARDS ===== */
+        .stat-card {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            opacity: 0.7;
+            margin-bottom: 0.75rem;
+        }
+
+        .stat-value {
+            font-size: 1.875rem;
+            font-weight: bold;
+            background: linear-gradient(90deg, #2563eb 0%, #4f46e5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        /* ===== HEADINGS ===== */
+        h2 {
+            font-size: 1.875rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        body.light-mode h2 {
+            color: #0f172a;
+        }
+
+        body.dark-mode h2 {
+            color: white;
+        }
+
+        /* ===== CATEGORY CARDS ===== */
+        .category-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .category-emoji {
+            font-size: 2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .category-title {
+            font-size: 1.125rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .category-desc {
+            font-size: 0.875rem;
+            opacity: 0.7;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+
+        .badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.5rem;
+            border-radius: 9999px;
+            margin-bottom: 1rem;
+        }
+
+        .badge-beginner {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .badge-intermediate {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-advanced {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .time-badge {
+            font-size: 0.75rem;
+            opacity: 0.6;
+        }
+
+        .btn-practice {
+            width: 100%;
+            padding: 0.5rem;
+            border-radius: 8px;
+            border: none;
+            background: linear-gradient(90deg, #2563eb 0%, #4f46e5 100%);
+            color: white;
+            font-weight: 600;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-practice:hover {
+            box-shadow: 0 8px 16px rgba(37, 99, 235, 0.3);
+            transform: scale(1.02);
+        }
+
+        /* ===== FORM ELEMENTS ===== */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .form-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-option {
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.3s ease;
+            font-size: 0.875rem;
+        }
+
+        body.light-mode .form-option {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        body.dark-mode .form-option {
+            background: #1e293b;
+            color: #cbd5e1;
+        }
+
+        .form-option:hover {
+            transform: translateX(4px);
+        }
+
+        .form-option.selected {
+            background: linear-gradient(90deg, #2563eb 0%, #4f46e5 100%);
+            color: white;
+            box-shadow: 0 8px 16px rgba(37, 99, 235, 0.3);
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn-primary {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 8px;
+            border: none;
+            background: linear-gradient(90deg, #2563eb 0%, #4f46e5 100%);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 12px 24px rgba(37, 99, 235, 0.4);
+            transform: scale(1.02);
+        }
+
+        .btn-secondary {
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.875rem;
+            transition: all 0.3s ease;
+        }
+
+        body.light-mode .btn-secondary {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        body.dark-mode .btn-secondary {
+            background: #1e293b;
+            color: #cbd5e1;
+        }
+
+        .btn-secondary:hover {
+            transform: scale(1.02);
+        }
+
+        /* ===== QUESTIONS SECTION ===== */
+        .question-card {
+            margin-bottom: 1rem;
+            animation: slideIn 0.3s ease;
+        }
+
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .question-meta {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .question-actions {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .question-actions button {
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            border: none;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        body.light-mode .question-actions button {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        body.dark-mode .question-actions button {
+            background: #1e293b;
+            color: #cbd5e1;
+        }
+
+        .answer-section {
+            display: none;
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 8px;
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .answer-section.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        /* ===== CODE EDITOR ===== */
+        .code-editor {
+            background: #1e293b;
+            border-radius: 8px;
+            padding: 1rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.875rem;
+            color: #cbd5e1;
+            overflow-x: auto;
+            max-height: 400px;
+            overflow-y: auto;
+            line-height: 1.6;
+        }
+
+        /* ===== CHAT INTERFACE ===== */
+        .chat-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            height: calc(100vh - 250px);
+        }
+
+        @media (min-width: 1024px) {
+            .chat-container {
+                grid-template-columns: 250px 1fr;
+            }
+        }
+
+        .chat-sidebar {
+            display: none;
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+            flex-direction: column;
+        }
+
+        @media (min-width: 1024px) {
+            .chat-sidebar {
+                display: flex;
+            }
+        }
+
+        body.light-mode .chat-sidebar {
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        body.dark-mode .chat-sidebar {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(71, 85, 105, 0.5);
+        }
+
+        .sidebar-header {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(100, 116, 139, 0.3);
+        }
+
+        .btn-new-chat {
+            width: 100%;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            border: none;
+            background: linear-gradient(90deg, #2563eb 0%, #4f46e5 100%);
+            color: white;
+            font-weight: 600;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-new-chat:hover {
+            transform: scale(1.02);
+        }
+
+        .chat-history {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+
+        .chat-history-item {
+            padding: 0.75rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        body.light-mode .chat-history-item {
+            color: #475569;
+        }
+
+        body.dark-mode .chat-history-item {
+            color: #cbd5e1;
+        }
+
+        .chat-history-item:hover {
+            background: rgba(37, 99, 235, 0.1);
+        }
+
+        .chat-history-item.active {
+            background: linear-gradient(90deg, rgba(37, 99, 235, 0.2) 0%, rgba(79, 70, 229, 0.2) 100%);
+            color: #2563eb;
+        }
+
+        .chat-main {
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+        }
+
+        body.light-mode .chat-main {
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        body.dark-mode .chat-main {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(71, 85, 105, 0.5);
+        }
+
+        .chat-header {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(100, 116, 139, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header h2 {
+            margin: 0;
+            margin-bottom: 0.25rem;
+            font-size: 1.125rem;
+        }
+
+        .chat-header-subtitle {
+            font-size: 0.875rem;
+            opacity: 0.7;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .message {
+            display: flex;
+            gap: 0.75rem;
+            animation: slideIn 0.3s ease;
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .message-content {
+            max-width: 70%;
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+
+        .message.user .message-content {
+            background: linear-gradient(90deg, #2563eb 0%, #4f46e5 100%);
+            color: white;
+            border-bottom-right-radius: 0;
+        }
+
+        body.light-mode .message.assistant .message-content {
+            background: #f1f5f9;
+            color: #0f172a;
+            border-bottom-left-radius: 0;
+        }
+
+        body.dark-mode .message.assistant .message-content {
+            background: #1e293b;
+            color: #e2e8f0;
+            border-bottom-left-radius: 0;
+        }
+
+        .chat-input-area {
+            padding: 1rem;
+            border-top: 1px solid rgba(100, 116, 139, 0.3);
+        }
+
+        .input-suggestions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .suggestion-btn {
+            padding: 0.5rem;
+            border-radius: 8px;
+            border: none;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        body.light-mode .suggestion-btn {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        body.dark-mode .suggestion-btn {
+            background: #1e293b;
+            color: #cbd5e1;
+        }
+
+        .suggestion-btn:hover {
+            transform: scale(1.02);
+        }
+
+        .chat-input-wrapper {
+            display: flex;
+            gap: 0.5rem;
+            align-items: flex-end;
+            padding: 0.75rem;
+            border-radius: 8px;
+            background: rgba(100, 116, 139, 0.1);
+        }
+
+        .chat-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            font-size: 0.875rem;
+            resize: none;
+            min-height: 40px;
+            max-height: 100px;
+        }
+
+        body.light-mode .chat-input {
+            color: #0f172a;
+        }
+
+        body.dark-mode .chat-input {
+            color: white;
+        }
+
+        .chat-input::placeholder {
+            opacity: 0.5;
+        }
+
+        .input-icons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .icon-btn {
+            padding: 0.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            opacity: 0.6;
+        }
+
+        .icon-btn:hover {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        .send-btn {
+            padding: 0.5rem;
+            background: linear-gradient(90deg, #2563eb 0%, #4f46e5 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+        }
+
+        .send-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            margin-top: 5rem;
+            border-top: 1px solid rgba(100, 116, 139, 0.2);
+            padding: 3rem 1rem;
+        }
+
+        body.light-mode footer {
+            background: #f8fafc;
+        }
+
+        body.dark-mode footer {
+            background: #0f172a;
+        }
+
+        .footer-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        footer h3 {
+            font-size: 0.875rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            opacity: 0.5;
+        }
+
+        footer h4 {
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        footer ul {
+            list-style: none;
+        }
+
+        footer li {
+            margin-bottom: 0.5rem;
+        }
+
+        footer a {
+            font-size: 0.875rem;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        body.light-mode footer a {
+            color: #475569;
+        }
+
+        body.dark-mode footer a {
+            color: #cbd5e1;
+        }
+
+        footer a:hover {
+            color: #2563eb;
+        }
+
+        .footer-bottom {
+            max-width: 1280px;
+            margin: 0 auto;
+            border-top: 1px solid rgba(100, 116, 139, 0.2);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-size: 0.875rem;
+            opacity: 0.7;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-socials a {
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-socials a:hover {
+            transform: scale(1.1);
+            color: #2563eb;
+        }
+
+        /* ===== MODAL STYLES ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            max-width: 400px;
+            width: 90%;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        body.dark-mode .modal-content {
+            background: #1e293b;
+            color: white;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+        }
+
+        .close-btn:hover {
+            opacity: 1;
+        }
+
+        .auth-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid rgba(100, 116, 139, 0.2);
+        }
+
+        .auth-tab {
+            background: none;
+            border: none;
+            padding: 0.75rem 1rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            position: relative;
+            bottom: -1px;
+        }
+
+        body.light-mode .auth-tab {
+            color: #475569;
+        }
+
+        body.dark-mode .auth-tab {
+            color: #cbd5e1;
+        }
+
+        .auth-tab.active {
+            color: #2563eb;
+            border-bottom-color: #2563eb;
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            border: 1px solid rgba(100, 116, 139, 0.3);
+            font-size: 0.875rem;
+            transition: all 0.3s ease;
+        }
+
+        body.light-mode .form-input {
+            background: #f8fafc;
+            color: #0f172a;
+        }
+
+        body.dark-mode .form-input {
+            background: #0f172a;
+            color: white;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-input::placeholder {
+            opacity: 0.5;
+        }
+
+        .social-login {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-btn {
+            padding: 0.75rem 1rem;
+            border: 1px solid rgba(100, 116, 139, 0.3);
+            border-radius: 8px;
+            background: transparent;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.875rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        body.light-mode .social-btn {
+            color: #475569;
+        }
+
+        body.dark-mode .social-btn {
+            color: #cbd5e1;
+            border-color: #475569;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .divider {
+            text-align: center;
+            margin: 1.5rem 0;
+            opacity: 0.5;
+            font-size: 0.875rem;
+        }
+
+        .btn-auth-submit {
+            width: 100%;
+            padding: 0.75rem;
+            background: linear-gradient(90deg, #2563eb 0%, #4f46e5 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-auth-submit:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 16px rgba(37, 99, 235, 0.3);
+        }
+
+        /* ===== INTERVIEW MODAL ===== */
+        .interview-modal-content {
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .interview-question {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .interview-input {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid rgba(100, 116, 139, 0.3);
+            font-size: 0.875rem;
+            resize: vertical;
+            min-height: 150px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        body.light-mode .interview-input {
+            background: #f8fafc;
+            color: #0f172a;
+        }
+
+        body.dark-mode .interview-input {
+            background: #0f172a;
+            color: white;
+        }
+
+        .interview-input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .interview-controls {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .interview-controls button {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit-answer {
+            background: linear-gradient(90deg, #2563eb 0%, #4f46e5 100%);
+            color: white;
+        }
+
+        .btn-submit-answer:hover {
+            box-shadow: 0 8px 16px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-skip-question {
+            background: rgba(100, 116, 139, 0.1);
+            color: #2563eb;
+        }
+
+        .ai-feedback {
+            background: rgba(59, 130, 246, 0.1);
+            border-left: 4px solid #2563eb;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+            animation: slideIn 0.3s ease;
+        }
+
+        .feedback-section {
+            margin-bottom: 1rem;
+        }
+
+        .feedback-section strong {
+            color: #2563eb;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        body.light-mode ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+
+        body.dark-mode ::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+
+        /* ===== LOADING ANIMATION ===== */
+        .typing {
+            display: inline-block;
+        }
+
+        .typing span {
+            animation: blink 1.4s infinite;
+        }
+
+        .typing span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes blink {
+            0%, 60%, 100% {
+                opacity: 0.3;
+            }
+            30% {
+                opacity: 1;
+            }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .message-content {
+                max-width: 90%;
+            }
+
+            .chat-container {
+                height: auto;
+            }
+
+            .chat-messages {
+                min-height: 300px;
+            }
+        }
+    </style>
+</head>
+<body class="light-mode">
+    <!-- NAVBAR -->
+    <nav>
+        <div class="navbar">
+            <div class="logo">
+                <div class="logo-icon">⚡</div>
+                <div class="logo-text">AI Interview Pro</div>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#interview">Interview Practice</a></li>
+                <li><a href="#assistant">AI Assistant</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" title="Toggle theme">🌙</button>
+                <button class="btn-login" onclick="openAuthModal('login')">Login</button>
+                <button class="btn-signup" onclick="openAuthModal('signup')">Sign Up</button>
+                <button class="hamburger" id="hamburger">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+        <!-- TAB SELECTOR -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('platform')">📊 Interview Platform</button>
+            <button class="tab-btn inactive" onclick="switchTab('assistant')">💬 AI Career Assistant</button>
+        </div>
+
+        <!-- TAB 1: INTERVIEW PLATFORM -->
+        <div id="platform" class="tab-content active">
+            <!-- Welcome Dashboard -->
+            <h2>Dashboard Statistics</h2>
+            <div class="grid-4">
+                <div class="glass-card">
+                    <div class="stat-card">
+                        <div>
+                            <div class="stat-label">Today's Progress</div>
+                            <div class="stat-value" id="todayProgress">0%</div>
+                        </div>
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">📈</div>
+                    </div>
+                </div>
+
+                <div class="glass-card">
+                    <div class="stat-card">
+                        <div>
+                            <div class="stat-label">Total Interviews</div>
+                            <div class="stat-value" id="totalInterviews">0</div>
+                        </div>
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #f97316 0%, #dc2626 100%);">🏆</div>
+                    </div>
+                </div>
+
+                <div class="glass-card">
+                    <div class="stat-card">
+                        <div>
+                            <div class="stat-label">Success Rate</div>
+                            <div class="stat-value" id="successRate">0%</div>
+                        </div>
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);">✓</div>
+                    </div>
+                </div>
+
+                <div class="glass-card">
+                    <div class="stat-card">
+                        <div>
+                            <div class="stat-label">Practice Hours</div>
+                            <div class="stat-value" id="practiceHours">0h</div>
+                        </div>
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);">⏱️</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interview Categories -->
+            <h2>Interview Categories</h2>
+            <div class="grid-3">
+                <div class="glass-card category-card">
+                    <div class="category-emoji">👥</div>
+                    <div class="category-title">HR Interview</div>
+                    <div class="category-desc">Common HR questions</div>
+                    <div><span class="badge badge-beginner">Beginner</span> <span class="time-badge">20 min</span></div>
+                    <button class="btn-practice" onclick="startInterview('HR Interview', 'Beginner')">Practice Now</button>
+                </div>
+
+                <div class="glass-card category-card">
+                    <div class="category-emoji">🎨</div>
+                    <div class="category-title">Frontend Developer</div>
+                    <div class="category-desc">React, Vue, Angular</div>
+                    <div><span class="badge badge-intermediate">Intermediate</span> <span class="time-badge">45 min</span></div>
+                    <button class="btn-practice" onclick="startInterview('Frontend Developer', 'Intermediate')">Practice Now</button>
+                </div>
+
+                <div class="glass-card category-card">
+                    <div class="category-emoji">⚙️</div>
+                    <div class="category-title">Backend Developer</div>
+                    <div class="category-desc">Node, Django, Spring</div>
+                    <div><span class="badge badge-intermediate">Intermediate</span> <span class="time-badge">50 min</span></div>
+                    <button class="btn-practice" onclick="startInterview('Backend Developer', 'Intermediate')">Practice Now</button>
+                </div>
+
+                <div class="glass-card category-card">
+                    <div class="category-emoji">🔗</div>
+                    <div class="category-title">Full Stack</div>
+                    <div class="category-desc">End-to-end integration</div>
+                    <div><span class="badge badge-advanced">Advanced</span> <span class="time-badge">60 min</span></div>
+                    <button class="btn-practice" onclick="startInterview('Full Stack', 'Advanced')">Practice Now</button>
+                </div>
+
+                <div class="glass-card category-card">
+                    <div class="category-emoji">🤖</div>
+                    <div class="category-title">AI Engineer</div>
+                    <div class="category-desc">ML & LLM concepts</div>
+                    <div><span class="badge badge-advanced">Advanced</span> <span class="time-badge">55 min</span></div>
+                    <button class="btn-practice" onclick="startInterview('AI Engineer', 'Advanced')">Practice Now</button>
+                </div>
+
+                <div class="glass-card category-card">
+                    <div class="category-emoji">📊</div>
+                    <div class="category-title">Data Science</div>
+                    <div class="category-desc">SQL, Analytics, Stats</div>
+                    <div><span class="badge badge-intermediate">Intermediate</span> <span class="time-badge">40 min</span></div>
+                    <button class="btn-practice" onclick="startInterview('Data Science', 'Intermediate')">Practice Now</button>
+                </div>
+            </div>
+
+            <!-- Mock Interview -->
+            <h2>🎯 Start Mock Interview</h2>
+            <div class="glass-card">
+                <div class="grid-2">
+                    <div>
+                        <div class="form-label">Difficulty Level</div>
+                        <div class="form-options">
+                            <button class="form-option selected" onclick="selectDifficulty(this)">Beginner (20 min)</button>
+                            <button class="form-option" onclick="selectDifficulty(this)">Intermediate (45 min)</button>
+                            <button class="form-option" onclick="selectDifficulty(this)">Advanced (60 min)</button>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="form-label">Interview Type</div>
+                        <div class="form-options">
+                            <button class="form-option selected" onclick="selectInterviewType(this)">Technical</button>
+                            <button class="form-option" onclick="selectInterviewType(this)">HR</button>
+                            <button class="form-option" onclick="selectInterviewType(this)">Behavioral</button>
+                            <button class="form-option" onclick="selectInterviewType(this)">Problem Solving</button>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-primary">▶️ Start Interview</button>
+            </div>
+
+            <!-- AI Generated Questions -->
+            <h2>💡 AI Generated Questions</h2>
+            <div id="questionsContainer"></div>
+
+            <!-- Coding Challenges -->
+            <h2>💻 Coding Challenges</h2>
+            <div class="glass-card">
+                <div class="grid-2">
+                    <div>
+                        <div class="form-label">Select Language</div>
+                        <div class="form-options">
+                            <button class="form-option selected">JavaScript</button>
+                            <button class="form-option">Python</button>
+                            <button class="form-option">Java</button>
+                            <button class="form-option">C++</button>
+                            <button class="form-option">TypeScript</button>
+                        </div>
+                        <div style="margin-top: 1rem; padding: 1rem; border-radius: 8px; background: rgba(59, 130, 246, 0.1);">
+                            <p style="font-size: 0.875rem; margin-bottom: 0.5rem;"><strong>Challenge:</strong> Write a function to find the longest palindrome substring</p>
+                            <button class="btn-practice" style="margin-right: 0.5rem; display: inline-block; width: auto;">▶️ Run Code</button>
+                            <button class="btn-secondary">⚡ Get Hints</button>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="code-editor">function longestPalindrome(s) {
+  if (s.length < 2) return s;
+  
+  let start = 0;
+  let maxLen = 1;
+  
+  for (let i = 0; i < s.length; i++) {
+    // Expand around center
+    let len = expandAroundCenter(s, i, i);
+    if (len > maxLen) {
+      maxLen = len;
+      start = i - Math.floor(len / 2);
+    }
+  }
+  
+  return s.substring(start, start + maxLen);
+}</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance Dashboard -->
+            <h2>📊 Performance Analytics</h2>
+            <div class="grid-4">
+                <div class="glass-card">
+                    <div class="stat-label">Weekly Progress</div>
+                    <div class="stat-value">↗ +15%</div>
+                    <div style="font-size: 2rem; margin-top: 0.5rem;">📈</div>
+                </div>
+                <div class="glass-card">
+                    <div class="stat-label">Interview Scores</div>
+                    <div class="stat-value">82/100</div>
+                    <div style="font-size: 2rem; margin-top: 0.5rem;">📋</div>
+                </div>
+                <div class="glass-card">
+                    <div class="stat-label">Accuracy Rate</div>
+                    <div class="stat-value">85%</div>
+                    <div style="font-size: 2rem; margin-top: 0.5rem;">✓</div>
+                </div>
+                <div class="glass-card">
+                    <div class="stat-label">Confidence Level</div>
+                    <div class="stat-value">78%</div>
+                    <div style="font-size: 2rem; margin-top: 0.5rem;">💪</div>
+                </div>
+            </div>
+
+            <!-- Daily Challenge -->
+            <h2>🎯 Daily Challenge</h2>
+            <div class="glass-card" style="background: linear-gradient(135deg, rgba(168, 85, 247, 0.1) 0%, rgba(79, 70, 229, 0.1) 100%); border-color: rgba(168, 85, 247, 0.3);">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h3>Tell me about a time you had to learn something new quickly for a project?</h3>
+                    <div style="font-weight: bold; color: #fbbf24;">⚡ +50 XP</div>
+                </div>
+                <div style="display: flex; gap: 1rem;">
+                    <button class="btn-primary" style="margin-top: 0;">Answer Challenge</button>
+                    <button class="btn-secondary">Skip</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: AI CAREER ASSISTANT -->
+        <div id="assistant" class="tab-content">
+            <div class="chat-container">
+                <!-- Sidebar -->
+                <div class="chat-sidebar">
+                    <div class="sidebar-header">
+                        <button class="btn-new-chat">+ New Chat</button>
+                    </div>
+                    <div class="chat-history">
+                        <h3 style="font-size: 0.75rem; font-weight: 700; margin-bottom: 1rem; opacity: 0.5; text-transform: uppercase; letter-spacing: 0.05em;">Chat History</h3>
+                        <div class="chat-history-item active">React Best Practices</div>
+                        <div class="chat-history-item">JavaScript Arrays</div>
+                        <div class="chat-history-item">System Design</div>
+                        <div class="chat-history-item">Resume Tips</div>
+                        <div class="chat-history-item">Interview Prep</div>
+                    </div>
+                </div>
+
+                <!-- Main Chat -->
+                <div class="chat-main">
+                    <div class="chat-header">
+                        <div>
+                            <h2>AI Career Assistant</h2>
+                            <div class="chat-header-subtitle">Ask anything about interviews, programming, careers, and more</div>
+                        </div>
+                        <button class="icon-btn" title="Search">🔍</button>
+                    </div>
+
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message assistant">
+                            <div class="message-content">
+                                Hey there! 👋 I'm your AI Career Assistant. I can help you with programming, web development, resume writing, career advice, interview prep, and much more. What would you like to work on today?
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chat-input-area">
+                        <div class="input-suggestions" id="suggestionsContainer">
+                            <button class="suggestion-btn" onclick="fillSuggestion(this)">How to ace system design interviews?</button>
+                            <button class="suggestion-btn" onclick="fillSuggestion(this)">Best React patterns and practices</button>
+                            <button class="suggestion-btn" onclick="fillSuggestion(this)">Career transition to tech</button>
+                            <button class="suggestion-btn" onclick="fillSuggestion(this)">Building a strong GitHub profile</button>
+                        </div>
+
+                        <div class="chat-input-wrapper">
+                            <input type="text" class="chat-input" id="chatInput" placeholder="Ask me anything..." onkeypress="handleKeyPress(event)">
+                            <div class="input-icons">
+                                <button class="icon-btn" title="Voice input">🎤</button>
+                                <button class="icon-btn" title="Upload file">📎</button>
+                            </div>
+                            <button class="send-btn" onclick="sendMessage()">📤</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AUTH MODAL -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="authTitle">Login</h2>
+                <button class="close-btn" onclick="closeAuthModal()">×</button>
+            </div>
+
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="loginTab" onclick="switchAuthTab('login')">Login</button>
+                <button class="auth-tab" id="signupTab" onclick="switchAuthTab('signup')">Sign Up</button>
+            </div>
+
+            <!-- LOGIN FORM -->
+            <form class="auth-form active" id="loginForm" onsubmit="handleLogin(event)">
+                <input type="email" class="form-input" placeholder="Email address" required>
+                <input type="password" class="form-input" placeholder="Password" required>
+                
+                <div class="social-login">
+                    <button type="button" class="social-btn" onclick="handleGoogleAuth('login')">🔵 Google</button>
+                    <button type="button" class="social-btn" onclick="handleEmailAuth('login')">✉️ Email</button>
+                </div>
+
+                <div class="divider">or</div>
+
+                <button type="submit" class="btn-auth-submit">Login</button>
+            </form>
+
+            <!-- SIGNUP FORM -->
+            <form class="auth-form" id="signupForm" onsubmit="handleSignup(event)">
+                <input type="text" class="form-input" placeholder="Full name" required>
+                <input type="email" class="form-input" placeholder="Email address" required>
+                <input type="password" class="form-input" placeholder="Password" required>
+                <input type="password" class="form-input" placeholder="Confirm password" required>
+                
+                <div class="social-login">
+                    <button type="button" class="social-btn" onclick="handleGoogleAuth('signup')">🔵 Google</button>
+                    <button type="button" class="social-btn" onclick="handleEmailAuth('signup')">✉️ Email</button>
+                </div>
+
+                <div class="divider">or</div>
+
+                <button type="submit" class="btn-auth-submit">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- INTERVIEW MODAL -->
+    <div id="interviewModal" class="modal">
+        <div class="modal-content interview-modal-content">
+            <div class="modal-header">
+                <h2 id="interviewTitle">Interview Practice</h2>
+                <button class="close-btn" onclick="closeInterviewModal()">×</button>
+            </div>
+
+            <div id="interviewContent">
+                <div class="interview-question" id="questionText"></div>
+                
+                <label style="display: block; font-weight: 600; margin-bottom: 0.5rem;">Your Answer:</label>
+                <textarea class="interview-input" id="answerInput" placeholder="Type your answer here..."></textarea>
+
+                <div class="interview-controls">
+                    <button class="interview-controls button btn-submit-answer" onclick="submitInterviewAnswer()">Submit Answer</button>
+                    <button class="interview-controls button btn-skip-question" onclick="skipQuestion()">Skip Question</button>
+                </div>
+
+                <div id="feedbackContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h4>AI Interview Pro</h4>
+                <p style="font-size: 0.875rem; opacity: 0.7;">Master interviews with AI. Practice. Improve. Get Hired.</p>
+            </div>
+            <div>
+                <h4>Product</h4>
+                <ul>
+                    <li><a href="#">Features</a></li>
+                    <li><a href="#">Pricing</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Careers</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy</a></li>
+                    <li><a href="#">Terms</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2024 AI Interview Pro. All rights reserved.</p>
+            <div class="footer-socials">
+                <a href="#" title="Twitter">Twitter</a>
+                <a href="#" title="LinkedIn">LinkedIn</a>
+                <a href="#" title="GitHub">GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ===== THEME TOGGLE =====
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+
+        themeToggle.addEventListener('click', () => {
+            if (body.classList.contains('light-mode')) {
+                body.classList.remove('light-mode');
+                body.classList.add('dark-mode');
+                themeToggle.textContent = '☀️';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                body.classList.remove('dark-mode');
+                body.classList.add('light-mode');
+                themeToggle.textContent = '🌙';
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        body.classList.add(savedTheme + '-mode');
+        themeToggle.textContent = savedTheme === 'light' ? '🌙' : '☀️';
+
+        // ===== TAB SWITCHING =====
+        function switchTab(tabName) {
+            const contents = document.querySelectorAll('.tab-content');
+            const buttons = document.querySelectorAll('.tab-btn');
+
+            contents.forEach(content => content.classList.remove('active'));
+            buttons.forEach(btn => btn.classList.remove('active', 'selected'));
+
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+            event.target.classList.remove('inactive');
+
+            // Remove active from other buttons and add inactive
+            buttons.forEach(btn => {
+                if (btn !== event.target) {
+                    btn.classList.remove('active');
+                    btn.classList.add('inactive');
+                }
+            });
+        }
+
+        // ===== FORM INTERACTIONS =====
+        function selectDifficulty(element) {
+            const siblings = element.parentElement.querySelectorAll('.form-option');
+            siblings.forEach(s => s.classList.remove('selected'));
+            element.classList.add('selected');
+        }
+
+        function selectInterviewType(element) {
+            const siblings = element.parentElement.querySelectorAll('.form-option');
+            siblings.forEach(s => s.classList.remove('selected'));
+            element.classList.add('selected');
+        }
+
+        // ===== QUESTIONS =====
+        const questions = [
+            {
+                q: 'Explain the difference between let, const, and var in JavaScript?',
+                difficulty: 'Easy',
+                category: 'JavaScript',
+                answer: 'This is a fundamental JavaScript concept. Let, const, and var differ in scope and hoisting behavior. Var is function-scoped and hoisted, while let and const are block-scoped. Const cannot be reassigned after initialization...'
+            },
+            {
+                q: 'How does React\'s virtual DOM improve performance?',
+                difficulty: 'Medium',
+                category: 'React',
+                answer: 'React uses a virtual DOM to optimize rendering. It keeps an in-memory representation of the DOM and compares it with the actual DOM. Only the differences are updated, reducing expensive DOM operations...'
+            },
+            {
+                q: 'Design a system to handle millions of concurrent users?',
+                difficulty: 'Hard',
+                category: 'System Design',
+                answer: 'This requires understanding of load balancing, caching, database optimization, microservices, and distributed systems. Key components include CDNs, load balancers, horizontal scaling, database replication, message queues...'
+            }
+        ];
+
+        const questionsContainer = document.getElementById('questionsContainer');
+        questions.forEach((q, idx) => {
+            const card = document.createElement('div');
+            card.className = 'glass-card question-card';
+            const diffClass = q.difficulty === 'Easy' ? 'badge-beginner' : q.difficulty === 'Medium' ? 'badge-intermediate' : 'badge-advanced';
+            const answerId = `answer-${idx}`;
+
+            card.innerHTML = `
+                <div class="question-text">${q.q}</div>
+                <div class="question-meta">
+                    <span class="badge ${diffClass}">${q.difficulty}</span>
+                    <span class="badge" style="background: rgba(100,116,139,0.2); color: inherit;">${q.category}</span>
+                </div>
+                <div id="${answerId}" class="answer-section">
+                    <strong>AI Explanation:</strong> ${q.answer}
+                </div>
+                <div class="question-actions">
+                    <button onclick="toggleAnswer('${answerId}', this)">Show Answer</button>
+                    <button onclick="alert('Saved!')">❤️ Save</button>
+                </div>
+            `;
+            questionsContainer.appendChild(card);
+        });
+
+        function toggleAnswer(id, btn) {
+            const section = document.getElementById(id);
+            section.classList.toggle('show');
+            btn.textContent = section.classList.contains('show') ? 'Hide Answer' : 'Show Answer';
+        }
+
+        // ===== CHAT =====
+        const chatInput = document.getElementById('chatInput');
+        const chatMessages = document.getElementById('chatMessages');
+        const suggestionsContainer = document.getElementById('suggestionsContainer');
+
+        function sendMessage() {
+            const message = chatInput.value.trim();
+            if (!message) return;
+
+            // Add user message
+            const userMsg = document.createElement('div');
+            userMsg.className = 'message user';
+            userMsg.innerHTML = `<div class="message-content">${message}</div>`;
+            chatMessages.appendChild(userMsg);
+
+            chatInput.value = '';
+            suggestionsContainer.style.display = 'none';
+
+            // Scroll to bottom
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            // Simulate AI response
+            setTimeout(() => {
+                const responses = [
+                    'That\'s a great question! Let me break this down for you...',
+                    'Here\'s my advice based on industry best practices...',
+                    'I\'d recommend approaching this in the following way...',
+                    'This is an important topic in interviews. Here\'s what you need to know...',
+                    'Excellent point! Let me provide more context...'
+                ];
+
+                const aiMsg = document.createElement('div');
+                aiMsg.className = 'message assistant';
+                aiMsg.innerHTML = `<div class="message-content">${responses[Math.floor(Math.random() * responses.length)]}</div>`;
+                chatMessages.appendChild(aiMsg);
+
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 500);
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                sendMessage();
+            }
+        }
+
+        function fillSuggestion(element) {
+            chatInput.value = element.textContent;
+            chatInput.focus();
+        }
+
+        // ===== USER DATA STATE =====
+        let userStats = {
+            totalInterviews: 0,
+            successRate: 0,
+            practiceHours: 0,
+            todayProgress: 0,
+            completedInterviews: []
+        };
+
+        // Load user stats from localStorage
+        function loadUserStats() {
+            const saved = localStorage.getItem('userStats');
+            if (saved) {
+                userStats = JSON.parse(saved);
+                updateStatsDisplay();
+            }
+        }
+
+        // Save user stats to localStorage
+        function saveUserStats() {
+            localStorage.setItem('userStats', JSON.stringify(userStats));
+        }
+
+        // Update statistics display
+        function updateStatsDisplay() {
+            document.getElementById('totalInterviews').textContent = userStats.totalInterviews;
+            document.getElementById('successRate').textContent = Math.round(userStats.successRate) + '%';
+            document.getElementById('practiceHours').textContent = userStats.practiceHours + 'h';
+            document.getElementById('todayProgress').textContent = Math.round(userStats.todayProgress) + '%';
+        }
+
+        // ===== AUTH MODAL FUNCTIONS =====
+        function openAuthModal(tab) {
+            document.getElementById('authModal').classList.add('active');
+            switchAuthTab(tab);
+        }
+
+        function closeAuthModal() {
+            document.getElementById('authModal').classList.remove('active');
+        }
+
+        function switchAuthTab(tab) {
+            const loginTab = document.getElementById('loginTab');
+            const signupTab = document.getElementById('signupTab');
+            const loginForm = document.getElementById('loginForm');
+            const signupForm = document.getElementById('signupForm');
+            const authTitle = document.getElementById('authTitle');
+
+            if (tab === 'login') {
+                loginTab.classList.add('active');
+                signupTab.classList.remove('active');
+                loginForm.classList.add('active');
+                signupForm.classList.remove('active');
+                authTitle.textContent = 'Login';
+            } else {
+                loginTab.classList.remove('active');
+                signupTab.classList.add('active');
+                loginForm.classList.remove('active');
+                signupForm.classList.add('active');
+                authTitle.textContent = 'Sign Up';
+            }
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            alert('✓ Login successful! Welcome back!');
+            closeAuthModal();
+            localStorage.setItem('userLoggedIn', 'true');
+        }
+
+        function handleSignup(event) {
+            event.preventDefault();
+            alert('✓ Account created successfully! Welcome to AI Interview Pro!');
+            closeAuthModal();
+            localStorage.setItem('userLoggedIn', 'true');
+        }
+
+        function handleGoogleAuth(type) {
+            alert('🔵 Redirecting to Google Sign ' + (type === 'login' ? 'In' : 'Up')+'...');
+            closeAuthModal();
+            localStorage.setItem('userLoggedIn', 'true');
+        }
+
+        function handleEmailAuth(type) {
+            alert('✉️ Check your email for verification link');
+            closeAuthModal();
+            localStorage.setItem('userLoggedIn', 'true');
+        }
+
+        // ===== INTERVIEW QUESTIONS DATABASE =====
+        const interviewQuestions = {
+            'HR Interview': {
+                'Beginner': [
+                    "Tell me about yourself and your background?",
+                    "Why are you interested in this role?",
+                    "What are your strengths and weaknesses?",
+                    "Where do you see yourself in 5 years?"
+                ],
+                'Intermediate': [
+                    "Describe a situation where you overcame a challenge at work?",
+                    "How do you handle conflicts with team members?",
+                    "What motivates you in your work?"
+                ],
+                'Advanced': [
+                    "Tell me about a time you failed and what you learned?",
+                    "How do you prioritize tasks when everything is urgent?",
+                    "Describe your leadership philosophy?"
+                ]
+            },
+            'Frontend Developer': {
+                'Beginner': [
+                    "Explain the difference between CSS Flexbox and CSS Grid?",
+                    "What are React Hooks and why are they useful?",
+                    "How does event delegation work in JavaScript?"
+                ],
+                'Intermediate': [
+                    "Explain React's reconciliation algorithm (Virtual DOM)?",
+                    "What's the difference between controlled and uncontrolled components?",
+                    "How would you optimize a React application's performance?"
+                ],
+                'Advanced': [
+                    "Explain how React Context API works and when to use it?",
+                    "Design a reusable component architecture for a large application?",
+                    "What are render props and hooks? How do they differ?"
+                ]
+            },
+            'Backend Developer': {
+                'Beginner': [
+                    "Explain the difference between SQL and NoSQL databases?",
+                    "What is RESTful architecture?",
+                    "Explain what middleware is in Express.js?"
+                ],
+                'Intermediate': [
+                    "Design a scalable API architecture for a large application?",
+                    "Explain database indexing and its impact on performance?",
+                    "How do you handle authentication and authorization in APIs?"
+                ],
+                'Advanced': [
+                    "Design a system to handle millions of concurrent requests?",
+                    "Explain database sharding and replication strategies?",
+                    "How would you implement a message queue system?"
+                ]
+            },
+            'AI Engineer': {
+                'Beginner': [
+                    "What is the difference between machine learning and deep learning?",
+                    "Explain the concept of neural networks?",
+                    "What is transfer learning?"
+                ],
+                'Intermediate': [
+                    "Explain the backpropagation algorithm in neural networks?",
+                    "What are transformers and why are they important in NLP?",
+                    "How do you prevent overfitting in machine learning models?"
+                ],
+                'Advanced': [
+                    "Design a fine-tuning strategy for a large language model?",
+                    "Explain the architecture of a transformer model in detail?",
+                    "How would you optimize model inference for production?"
+                ]
+            },
+            'Data Science': {
+                'Beginner': [
+                    "What is the difference between correlation and causation?",
+                    "Explain the difference between supervised and unsupervised learning?",
+                    "What is a confusion matrix?"
+                ],
+                'Intermediate': [
+                    "How do you handle missing data in your dataset?",
+                    "Explain different cross-validation techniques?",
+                    "What are some common data preprocessing techniques?"
+                ],
+                'Advanced': [
+                    "Design an end-to-end machine learning pipeline?",
+                    "Explain feature engineering and its importance?",
+                    "How do you handle imbalanced datasets?"
+                ]
+            },
+            'Full Stack': {
+                'Beginner': [
+                    "Explain the full stack architecture of a web application?",
+                    "What is the difference between client-side and server-side rendering?"
+                ],
+                'Intermediate': [
+                    "Design a scalable full stack application architecture?",
+                    "How do you ensure security across the full stack?"
+                ],
+                'Advanced': [
+                    "Design a microservices architecture for a large platform?",
+                    "Explain how you would implement real-time features?"
+                ]
+            }
+        };
+
+        // ===== INTERVIEW FUNCTIONS =====
+        let currentInterview = {
+            category: '',
+            difficulty: '',
+            questionIndex: 0,
+            answers: [],
+            startTime: null
+        };
+
+        function startInterview(category, difficulty) {
+            currentInterview = {
+                category: category,
+                difficulty: difficulty,
+                questionIndex: 0,
+                answers: [],
+                startTime: Date.now()
+            };
+
+            document.getElementById('interviewModal').classList.add('active');
+            loadNextQuestion();
+        }
+
+        function closeInterviewModal() {
+            document.getElementById('interviewModal').classList.remove('active');
+        }
+
+        function loadNextQuestion() {
+            const questions = interviewQuestions[currentInterview.category][currentInterview.difficulty];
+            
+            if (currentInterview.questionIndex >= questions.length) {
+                completeInterview();
+                return;
+            }
+
+            const question = questions[currentInterview.questionIndex];
+            document.getElementById('questionText').textContent = question;
+            document.getElementById('answerInput').value = '';
+            document.getElementById('feedbackContainer').innerHTML = '';
+        }
+
+        async function submitInterviewAnswer() {
+            const answer = document.getElementById('answerInput').value.trim();
+            
+            if (!answer) {
+                alert('Please provide an answer before submitting!');
+                return;
+            }
+
+            currentInterview.answers.push(answer);
+
+            // Generate AI feedback using mock LLM
+            const feedback = await generateAIFeedback(
+                interviewQuestions[currentInterview.category][currentInterview.difficulty][currentInterview.questionIndex],
+                answer
+            );
+
+            displayFeedback(feedback);
+        }
+
+        async function generateAIFeedback(question, answer) {
+            // Mock LLM response - in production, this would call actual LLM API
+            // like Anthropic, OpenAI, or your custom backend
+            
+            const feedbackTemplates = [
+                {
+                    technical: "Your technical understanding is solid. You've covered the main concepts.",
+                    communication: "Your explanation was clear and well-structured.",
+                    completeness: "You provided a comprehensive answer with good examples.",
+                    improvement: "Consider adding more real-world examples or edge cases."
+                },
+                {
+                    technical: "Good depth in your explanation. Consider exploring more advanced aspects.",
+                    communication: "Clear communication with good use of terminology.",
+                    completeness: "Well-rounded answer with practical insights.",
+                    improvement: "Try to include potential challenges and solutions."
+                },
+                {
+                    technical: "Strong technical foundation shown in your response.",
+                    communication: "You explained complex concepts in an understandable way.",
+                    completeness: "Thorough answer covering multiple angles.",
+                    improvement: "Consider discussing scalability and performance implications."
+                }
+            ];
+
+            const template = feedbackTemplates[Math.floor(Math.random() * feedbackTemplates.length)];
+
+            return {
+                technical: template.technical,
+                communication: template.communication,
+                completeness: template.completeness,
+                improvement: template.improvement,
+                score: Math.floor(Math.random() * 30) + 70 // Score between 70-100
+            };
+        }
+
+        function displayFeedback(feedback) {
+            const feedbackHTML = `
+                <div class="ai-feedback">
+                    <div class="feedback-section">
+                        <strong>📊 Score: ${feedback.score}/100</strong>
+                    </div>
+                    <div class="feedback-section">
+                        <strong>💡 Technical Knowledge:</strong>
+                        ${feedback.technical}
+                    </div>
+                    <div class="feedback-section">
+                        <strong>🗣️ Communication:</strong>
+                        ${feedback.communication}
+                    </div>
+                    <div class="feedback-section">
+                        <strong>✓ Completeness:</strong>
+                        ${feedback.completeness}
+                    </div>
+                    <div class="feedback-section">
+                        <strong>🎯 Improvement Tips:</strong>
+                        ${feedback.improvement}
+                    </div>
+                    <button class="btn-primary" onclick="nextQuestion()" style="margin-top: 1rem;">Next Question →</button>
+                </div>
+            `;
+
+            document.getElementById('feedbackContainer').innerHTML = feedbackHTML;
+        }
+
+        function nextQuestion() {
+            currentInterview.questionIndex++;
+            loadNextQuestion();
+        }
+
+        function skipQuestion() {
+            currentInterview.answers.push('[SKIPPED]');
+            nextQuestion();
+        }
+
+        function completeInterview() {
+            const endTime = Date.now();
+            const duration = (endTime - currentInterview.startTime) / 1000 / 60; // in minutes
+            
+            // Calculate score
+            const score = Math.floor(Math.random() * 30) + 70; // Mock score 70-100
+            const isSuccess = score >= 70;
+
+            // Update statistics
+            userStats.totalInterviews++;
+            userStats.practiceHours += Math.round(duration);
+            userStats.completedInterviews.push({
+                category: currentInterview.category,
+                difficulty: currentInterview.difficulty,
+                score: score,
+                date: new Date().toISOString()
+            });
+
+            // Calculate average success rate
+            const successfulInterviews = userStats.completedInterviews.filter(i => i.score >= 70).length;
+            userStats.successRate = (successfulInterviews / userStats.totalInterviews) * 100;
+            userStats.todayProgress = Math.min(100, (userStats.practiceHours / 2) * 100); // 2 hours = 100%
+
+            saveUserStats();
+            updateStatsDisplay();
+
+            // Show completion message
+            const completionHTML = `
+                <div class="ai-feedback" style="border-color: #10b981; background: rgba(16, 185, 129, 0.1);">
+                    <div class="feedback-section" style="margin: 0;">
+                        <strong style="color: #10b981; font-size: 1.25rem;">🎉 Interview Complete!</strong>
+                    </div>
+                    <div class="feedback-section">
+                        <strong>📊 Final Score: ${score}/100</strong>
+                    </div>
+                    <div class="feedback-section">
+                        <strong>⏱️ Duration: ${Math.round(duration)} minutes</strong>
+                    </div>
+                    <div class="feedback-section">
+                        <strong>Status: ${isSuccess ? '✓ PASSED' : '✗ Review Needed'}</strong>
+                    </div>
+                    <button class="btn-primary" onclick="closeInterviewModal(); alert('Stats updated! Check your dashboard.');" style="margin-top: 1rem;">Close & View Stats</button>
+                </div>
+            `;
+
+            document.getElementById('interviewContent').innerHTML = completionHTML;
+        }
+
+        // ===== INITIAL SETUP =====
+        window.addEventListener('load', () => {
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            loadUserStats();
+        });
+
+        // Close modals when clicking outside
+        document.getElementById('authModal').addEventListener('click', (e) => {
+            if (e.target.id === 'authModal') closeAuthModal();
+        });
+
+        document.getElementById('interviewModal').addEventListener('click', (e) => {
+            if (e.target.id === 'interviewModal') closeInterviewModal();
+        });
+    </script>
+</body>
+</html>
